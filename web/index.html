@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenMedSim · Simulation studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#b8f4d4" />
+            <path
+              d="M4 21h9l4-11 6 20 4-9h9"
+              stroke="#143932"
+              stroke-width="3"
+              fill="none"
+              stroke-linejoin="round"
+            /></svg
+          >OpenMedSim
+        </div>
+        <span class="badge">Experimental · Synthetic</span
+        ><span class="status">Local session</span>
+      </div>
+    </header>
+    <main class="shell">
+      <nav>
+        <div class="switch">
+          <button id="live" aria-pressed="true">Simulation</button
+          ><button id="compare">Compare runs</button>
+        </div>
+        <label>Case<select id="case"></select></label
+        ><label>Setting<select id="country"></select></label
+        ><label
+          >Seed<input id="seed" type="number" min="0" max="4294967295"
+        /></label>
+        <button id="reset" class="outline">Restart</button>
+      </nav>
+      <p role="alert" id="error" hidden></p>
+      <section class="brief">
+        <div>
+          <small id="region"></small>
+          <h1 id="presentation"></h1>
+          <p id="route"></p>
+        </div>
+        <div class="time">
+          <small>Virtual time</small><strong id="clock"></strong
+          ><progress id="elapsed" max="14" value="0"></progress>
+        </div>
+      </section>
+      <div id="play">
+        <section id="monitor" class="panel"></section>
+        <div class="layout">
+          <div>
+            <section id="transcript" class="panel" aria-live="polite"></section>
+            <div class="toolbar">
+              <button id="undo" class="outline">Undo action</button
+              ><button id="download" class="outline">Save decisions</button>
+            </div>
+            <section id="result" class="panel" hidden></section>
+          </div>
+          <aside>
+            <section id="actions" class="panel"></section>
+            <form id="final" class="panel">
+              <h2>Assessment</h2>
+              <label
+                >Working diagnosis<select id="diagnosis" required></select
+              ></label>
+              <label
+                >Confidence in diagnosis (%)<input
+                  id="confidence"
+                  type="number"
+                  min="0"
+                  max="100"
+                  placeholder="Optional"
+              /></label>
+              <button type="button" id="provisional" class="outline">
+                Record provisional diagnosis
+              </button>
+              <label
+                >Disposition<select id="disposition" required></select
+              ></label>
+              <fieldset>
+                <legend>Supporting observations</legend>
+                <div id="evidence"></div>
+              </fieldset>
+              <button class="primary">Submit and review</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+      <section id="review" hidden>
+        <div class="panel">
+          <div class="toolbar">
+            <h2>Matched replay</h2>
+            <button id="controls" class="outline">Load scripted controls</button
+            ><label class="file"
+              >Open report<input type="file" id="import" accept=".json"
+            /></label>
+          </div>
+          <p id="matching"></p>
+          <label>Matched trial<select id="trial"></select></label>
+          <label
+            >Decision <span id="progress"></span
+            ><input id="scrub" type="range" min="0" value="0"
+          /></label>
+        </div>
+        <div id="sides"></div>
+      </section>
+      <footer>
+        Research simulation only · No clinical review · Never use for patient
+        care
+      </footer>
+    </main>
+  </body>
+</html>

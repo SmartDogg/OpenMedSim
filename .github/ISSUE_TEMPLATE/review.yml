@@ -1,0 +1,16 @@
+name: Clinical review
+description: Identify an ambiguity, missing safety rule or questionable assumption.
+body:
+  - type: input
+    id: case
+    attributes:
+      label: Synthetic case ID and engine version
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Observable finding, scoring concern and alternative
+      description: Include the applicable setting, references and evidence date. Never provide real patient data.
+    validations:
+      required: true

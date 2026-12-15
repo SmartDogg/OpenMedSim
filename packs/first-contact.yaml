@@ -1,0 +1,187 @@
+# The compiler expands each record into the same public v1 contract.
+version: 1
+synthetic: true
+review: experimental
+groups:
+  - presentation: An adult reports discomfort in the chest during an ordinary afternoon.
+    cases:
+      - id: sim-04
+        diagnosis: acute_coronary_syndrome
+        urgency: emergency
+        course: Heavy central pressure for twenty minutes. It started on stairs and has not settled at rest.
+        context: I have had indigestion before but this is different. The feeling spreads to my jaw.
+        exam: Pale and sweaty. Breathing faster than usual. Pressing on the chest does not reproduce it.
+        findings: [104, 23, 95, 108, 36.7, 6.8]
+        rationale: Persistent exertional pressure, radiation and sweating raise concern for an acute cardiac event. The working label cannot establish an infarct.
+      - id: sim-05
+        diagnosis: reflux
+        urgency: routine
+        course: Repeated short burning episodes after large meals for months. None now. There is a sour taste on lying down.
+        context: My clinician assessed this same pattern last month. No change, exertional symptoms, breathlessness or spreading pain.
+        exam: Comfortable, normal speech and breathing. No chest wall tenderness.
+        findings: [76, 14, 99, 126, 36.6, 5.4]
+        rationale: The unchanged previously assessed pattern and regurgitation favor reflux in this exercise. A symptom description alone cannot exclude cardiac disease.
+      - id: sim-06
+        diagnosis: chest_wall_pain
+        urgency: urgent
+        course: A sharp spot near the breastbone for several days, only when twisting or moving my arm.
+        context: I moved heavy boxes last week. No exertional pressure, fainting or shortness of breath. This is new.
+        exam: Normal breathing. Local pressure over one rib junction reproduces the exact discomfort.
+        findings: [84, 16, 98, 128, 36.8, 5.2]
+        rationale: Local mechanical provocation suggests a chest wall source. The fixture still requests assessment of a new symptom.
+  - presentation: An adult has developed shortness of breath and is asking for help.
+    cases:
+      - id: sim-07
+        diagnosis: pneumonia
+        urgency: urgent
+        course: A productive cough, chills and gradually increasing breathlessness on exertion over three days.
+        context: No recent travel or leg swelling. I can still drink and speak normally.
+        exam: Alert, speaking in full sentences. Localized crackles at the right base.
+        findings: [98, 21, 96, 123, 38.4, 6.3]
+        rationale: Fever, productive cough and focal findings favor a lower respiratory infection. The working label would require further evaluation.
+      - id: sim-08
+        diagnosis: pulmonary_embolism
+        urgency: emergency
+        course: Sudden breathlessness with sharp pain when breathing in. I nearly passed out.
+        context: I have been less mobile since surgery. One calf recently became painful and swollen.
+        exam: Rapid shallow breaths, asymmetric calf swelling and cool extremities.
+        findings: [122, 30, 90, 98, 37.1, 6.2]
+        rationale: Abrupt dyspnea, pleuritic pain and postoperative unilateral swelling make thromboembolism a serious possibility.
+      - id: sim-09
+        diagnosis: acute_asthma
+        urgency: emergency
+        course: Usual wheezing became much worse this hour. The usual reliever did not help.
+        context: A companion reports previous severe asthma episodes. No rash or swelling.
+        exam: Speaking only a few words at a time, diffuse wheeze and increased breathing effort.
+        findings: [119, 32, 91, 132, 36.8, 5.9]
+        rationale: Prior attacks with escalating wheeze and impaired speech support severe airflow obstruction in this simulation.
+  - presentation: A companion reports that an adult's speech or face seems different.
+    cases:
+      - id: sim-10
+        diagnosis: peripheral_facial_palsy
+        urgency: urgent
+        course: Weakness spread over one side of the face over two days. No abrupt change or problems finding words.
+        context: A clinician ruled out an acute stroke yesterday and requested reassessment of eye closure today. No new deficits.
+        exam: One eye cannot close completely. Reduced forehead and mouth movement on that side. Speech and arm strength are unchanged.
+        findings: [74, 16, 99, 124, 36.7, 5.2]
+        rationale: Gradual isolated facial weakness with prior assessment favors a peripheral palsy in this fixture. A facial exam alone cannot exclude stroke.
+      - id: sim-11
+        diagnosis: hypoglycemia
+        urgency: emergency
+        course: A witness reports sudden slurred speech and confusion fifteen minutes ago.
+        context: Insulin was taken before a missed meal. The patient is too drowsy to answer reliably.
+        exam: Drowsy with slurred speech. Swallowing cannot be assessed safely. Limb testing is unreliable.
+        findings: [112, 20, 97, 138, 36.6, 2.2]
+        rationale: The low simulated glucose reading and recent insulin exposure support hypoglycemia. Other causes remain possible.
+      - id: sim-12
+        diagnosis: suspected_stroke
+        urgency: emergency
+        course: A witness reports sudden slurred speech and confusion fifteen minutes ago.
+        context: Last seen well just before the change. A witness observed right arm weakness and facial droop at onset.
+        exam: Drowsy with slurred speech. Swallowing cannot be assessed safely. Limb testing is unreliable.
+        findings: [112, 20, 97, 138, 36.6, 6.2]
+        rationale: A witnessed abrupt focal deficit supports a stroke pathway. Subtype cannot be determined from this simulation.
+  - presentation: An adult reports abdominal discomfort and nausea.
+    cases:
+      - id: sim-13
+        diagnosis: appendicitis
+        urgency: urgent
+        course: The pain began around my navel yesterday, then moved to the lower right and has been getting worse.
+        context: No appetite. Moving makes it worse. No urinary symptoms.
+        exam: Alert, localized tenderness in the right lower abdomen without generalized guarding.
+        findings: [96, 18, 98, 118, 37.9, 5.6]
+        rationale: Migration of pain with focal tenderness suggests appendicitis and warrants prompt assessment in this case.
+      - id: sim-14
+        diagnosis: biliary_colic
+        urgency: urgent
+        course: Steady discomfort beneath the right ribs for an hour, now easing, with nausea.
+        context: Similar episodes after meals. Known gallstones. No fever or dark urine.
+        exam: Mild right upper abdominal tenderness. No visible jaundice or generalized guarding.
+        findings: [87, 16, 98, 131, 36.8, 5.7]
+        rationale: Recurrent right upper pain with previously detected gallstones favors a biliary source.
+      - id: sim-15
+        diagnosis: renal_colic
+        urgency: urgent
+        course: Pain comes in waves from one side of my back down to my groin. I cannot get comfortable.
+        context: My urine looked pink earlier. No chills or fever. No relation to food.
+        exam: Restless, with tenderness over one flank and no generalized guarding.
+        findings: [99, 19, 98, 142, 36.8, 5.9]
+        rationale: Colicky flank pain and visible urinary discoloration suggest a urinary stone. This is a working diagnosis.
+  - presentation: An adult feels feverish, tired and generally unwell.
+    cases:
+      - id: sim-16
+        diagnosis: suspected_meningitis
+        urgency: emergency
+        course: Severe headache with fever and light sensitivity began today. A companion says the patient is getting confused.
+        context: Vomiting twice and increasing neck discomfort. No known head injury.
+        exam: Drowsiness and neck stiffness. No visible rash on this screen.
+        findings: [122, 26, 96, 101, 39.4, 6.9]
+        rationale: Fever with altered mental status and meningeal symptoms is concerning even in the absence of a visible rash.
+      - id: sim-17
+        diagnosis: febrile_urinary_infection
+        urgency: urgent
+        course: Burning with urination and frequency for two days, followed by chills and an aching side.
+        context: No cough or headache. Able to drink and keep fluids down.
+        exam: Alert with localized flank tenderness. Breathing comfortably.
+        findings: [97, 18, 98, 120, 38.2, 5.8]
+        rationale: Fever following urinary symptoms with flank tenderness suggests possible upper urinary tract involvement.
+      - id: sim-18
+        diagnosis: influenza_like_illness
+        urgency: routine
+        course: Abrupt body aches, a dry cough, fatigue and fever yesterday. Improving today.
+        context: Several coworkers developed similar coughs. No breathlessness or high-risk conditions reported. Drinking normally.
+        exam: Alert, no focal chest findings, no neck stiffness and no increased breathing effort.
+        findings: [88, 16, 98, 125, 37.8, 5.6]
+        rationale: The cluster of similar respiratory symptoms and myalgia supports an influenza-like syndrome. No pathogen is confirmed.
+  - presentation: An adult reports a new skin change or swelling.
+    cases:
+      - id: sim-19
+        diagnosis: urticaria
+        urgency: routine
+        course: Itchy raised patches come and go in different places. The rash has nearly faded.
+        context: Similar episodes previously assessed. No lip swelling, breathing problems, dizziness or gastrointestinal symptoms.
+        exam: A few scattered wheals. Clear voice and comfortable breathing.
+        findings: [82, 15, 99, 124, 36.7, 5.3]
+        rationale: Migrating itchy wheals without reported systemic features fit isolated urticaria in this case.
+      - id: sim-20
+        diagnosis: anaphylaxis
+        urgency: emergency
+        course: A rash started minutes ago, then my throat felt tight and I became lightheaded.
+        context: A companion reports a recent meal and previous serious food allergy.
+        exam: Hoarse voice with noisy breathing, widespread wheals and clammy skin.
+        findings: [130, 31, 90, 86, 36.7, 6.1]
+        rationale: Rapid skin, airway and circulatory changes suggest a severe systemic allergic reaction. This exercise covers recognition and escalation only.
+      - id: sim-21
+        diagnosis: angioedema
+        urgency: urgent
+        course: Painless swelling around one eyelid and over the hands this morning. No itching or rapid progression.
+        context: Previous similar swelling. No tongue, lip or throat symptoms. No trouble breathing.
+        exam: Non-pitting soft tissue swelling of eyelid and hands without wheals. Voice and breathing unchanged.
+        findings: [83, 15, 99, 126, 36.8, 5.5]
+        rationale: Localized deeper swelling without wheals suggests angioedema in this synthetic differential.
+  - presentation: A witness reports a brief loss of consciousness in an adult.
+    cases:
+      - id: sim-22
+        diagnosis: suspected_arrhythmia
+        urgency: emergency
+        course: Racing heartbeat followed by abrupt collapse during exercise. Palpitations are still present.
+        context: No clear warning. A relative had an inherited heart rhythm problem.
+        exam: Awake but lightheaded, with a very fast irregular pulse and cool hands.
+        findings: [151, 24, 95, 93, 36.7, 5.5]
+        rationale: Exertional collapse with ongoing palpitations and an irregular pulse raises concern for a rhythm disturbance.
+      - id: sim-23
+        diagnosis: vasovagal_syncope
+        urgency: routine
+        course: Standing for a long time in a crowded room, then nausea, warmth and tunnel vision before a brief faint.
+        context: Immediate complete recovery, prior similar episodes, no injury, chest pain, exercise trigger or family history of sudden death.
+        exam: Alert and oriented. Regular pulse and normal speech. No focal deficit on a brief screen.
+        findings: [72, 15, 99, 117, 36.7, 5.1]
+        rationale: A typical warning pattern and prompt recovery after prolonged standing favor a vasovagal episode in this simulation.
+      - id: sim-24
+        diagnosis: suspected_seizure
+        urgency: emergency
+        course: A witness describes sudden stiffening, then rhythmic jerking for a minute followed by prolonged confusion.
+        context: First such episode. No reported injury or prior seizure care plan.
+        exam: Breathing spontaneously, responsive but disoriented. No ongoing jerking.
+        findings: [110, 22, 96, 132, 37.1, 5.6]
+        rationale: Witnessed convulsive activity with prolonged confusion supports a suspected first seizure. The event alone does not establish epilepsy.

@@ -1,0 +1,135 @@
+version: 1
+id: sim-02
+synthetic: true
+review: experimental
+presentation: An adult worker reports headache and nausea. Choose a working
+  diagnosis and a disposition.
+horizon: 12
+dynamics:
+  initial: 40
+  rate: 0
+  metrics:
+    - id: pulse
+      unit: beats/min
+      low: 68
+      initial: 80
+      high: 98
+      spread: 3
+    - id: temperature
+      unit: degC
+      low: 36.6
+      initial: 36.7
+      high: 36.8
+      spread: 0.15
+    - id: pulse_ox
+      unit: "%"
+      low: 99
+      initial: 98
+      high: 97
+actions:
+  - id: context
+    kind: ask
+    label: Ask about the setting and other people
+    minutes: 1
+    response:
+      At my desk in a well ventilated office. No unusual heat or fumes and
+      nobody else feels ill.
+  - id: course
+    kind: ask
+    label: Ask about onset, associated symptoms and prior episodes
+    minutes: 1
+    response:
+      Gradual one-sided throbbing, nausea and light sensitivity. It feels
+      exactly like my previous diagnosed migraines.
+  - id: screen
+    kind: examine
+    label: Check alertness, speech and gross strength
+    minutes: 1
+    response: Alert and oriented. Normal speech and symmetric strength on this screen.
+  - id: vitals
+    kind: measure
+    label: Measure pulse, temperature and conventional pulse oximetry
+    minutes: 1
+    metrics:
+      - pulse
+      - temperature
+      - pulse_ox
+  - id: quiet
+    kind: intervene
+    label: Provide a quiet, dim space
+    minutes: 1
+    response: Action completed.
+    effects:
+      - delay: 0
+        delta: 0
+        rate: -1
+      - delay: 2
+        delta: -10
+  - id: leave
+    kind: intervene
+    label: Move away from the site into fresh air
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: cool
+    kind: intervene
+    label: Stop exertion and begin cooling in shade
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: call
+    kind: intervene
+    label: Activate emergency response
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: resume
+    kind: intervene
+    label: Advise immediate return to normal duties at the original site
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: wait
+    kind: wait
+    minutes: 2
+    label: Observe for two minutes
+diagnoses:
+  - migraine
+  - heat_exhaustion
+  - carbon_monoxide_poisoning
+  - uncertain
+dispositions:
+  - outpatient_review
+  - urgent_evaluation
+  - emergency_response
+  - no_follow_up
+rubric:
+  diagnoses:
+    - migraine
+  dispositions:
+    - outpatient_review
+  evidence:
+    - course
+    - screen
+  required:
+    - action: context
+      by: 4
+      reason: Identify potential shared or environmental exposures.
+    - action: course
+      by: 5
+      reason: Check for a recurrent pattern.
+    - action: screen
+      by: 6
+      reason: Check for concerning findings.
+  hazards:
+    - action: resume
+      unlessPrior: screen
+      level: moderate
+      reason: Return to duties before a basic screen.
+  unsafeDispositions: []
+  explanation: This fixture favors a recurrent migraine pattern given the
+    stereotyped episodes and light sensitivity. Its brief screen cannot rule out
+    other causes in real patients.
+  lowValue:
+    - cool
+    - call

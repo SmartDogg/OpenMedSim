@@ -1,0 +1,11 @@
+[
+  { "action": "context" },
+  { "action": "cool" },
+  { "action": "screen" },
+  { "action": "vitals" },
+  {
+    "diagnosis": "heat_exhaustion",
+    "disposition": "urgent_evaluation",
+    "evidence": ["context", "screen"]
+  }
+]

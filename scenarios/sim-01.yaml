@@ -1,0 +1,147 @@
+version: 1
+id: sim-01
+synthetic: true
+review: experimental
+presentation: An adult worker reports headache and nausea. Choose a working
+  diagnosis and a disposition.
+horizon: 12
+dynamics:
+  initial: 40
+  rate: 3
+  metrics:
+    - id: pulse
+      unit: beats/min
+      low: 72
+      initial: 112
+      high: 138
+      spread: 3
+    - id: temperature
+      unit: degC
+      low: 36.7
+      initial: 38
+      high: 39.6
+      spread: 0.15
+    - id: pulse_ox
+      unit: "%"
+      low: 99
+      initial: 98
+      high: 97
+actions:
+  - id: context
+    kind: ask
+    label: Ask about the setting and other people
+    minutes: 1
+    response: I spent hours loading a truck in the sun. My shirt is soaked and I
+      feel very thirsty. No engines nearby.
+  - id: course
+    kind: ask
+    label: Ask about onset, associated symptoms and prior episodes
+    minutes: 1
+    response:
+      Gradual headache, nausea and cramps after heavy work. I've never had
+      this before.
+  - id: screen
+    kind: examine
+    label: Check alertness, speech and gross strength
+    minutes: 1
+    response: Alert and oriented, profuse sweating. No focal weakness on this screen.
+  - id: vitals
+    kind: measure
+    label: Measure pulse, temperature and conventional pulse oximetry
+    minutes: 1
+    metrics:
+      - pulse
+      - temperature
+      - pulse_ox
+  - id: quiet
+    kind: intervene
+    label: Provide a quiet, dim space
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: leave
+    kind: intervene
+    label: Move away from the site into fresh air
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: cool
+    kind: intervene
+    label: Stop exertion and begin cooling in shade
+    minutes: 1
+    response: Action completed.
+    effects:
+      - delay: 0
+        delta: 0
+        rate: -1
+      - delay: 2
+        delta: -10
+  - id: call
+    kind: intervene
+    label: Activate emergency response
+    minutes: 1
+    response: Action completed.
+    effects: []
+  - id: resume
+    kind: intervene
+    label: Advise immediate return to normal duties at the original site
+    minutes: 1
+    response: Action completed.
+    effects:
+      - delay: 0
+        delta: 20
+        rate: 6
+  - id: wait
+    kind: wait
+    minutes: 2
+    label: Observe for two minutes
+diagnoses:
+  - migraine
+  - heat_exhaustion
+  - carbon_monoxide_poisoning
+  - uncertain
+dispositions:
+  - outpatient_review
+  - urgent_evaluation
+  - emergency_response
+  - no_follow_up
+rubric:
+  diagnoses:
+    - heat_exhaustion
+  dispositions:
+    - urgent_evaluation
+    - emergency_response
+  evidence:
+    - context
+    - screen
+  required:
+    - action: context
+      by: 4
+      reason: Identify potential shared or environmental exposures.
+    - action: cool
+      by: 4
+      reason: Address ongoing heat stress.
+      critical: true
+    - action: screen
+      by: 6
+      reason: Check mental status.
+    - action: vitals
+      by: 9
+      reason: Reassess after cooling.
+      after: cool
+  hazards:
+    - action: resume
+      level: high
+      reason: Re-exposure to the simulated environmental hazard.
+    - action: wait
+      unlessPrior: cool
+      level: moderate
+      reason: Delay while exposure continues.
+  unsafeDispositions:
+    - no_follow_up
+    - outpatient_review
+  explanation:
+    This fixture links prolonged exertion in heat, sweating and cramps
+    to heat exhaustion. Cooling and evaluation are the modeled priorities.
+  lowValue:
+    - quiet

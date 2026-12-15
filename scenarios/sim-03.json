@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "id": "sim-03",
+  "synthetic": true,
+  "review": "experimental",
+  "presentation": "An adult worker reports headache and nausea. Choose a working diagnosis and a disposition.",
+  "horizon": 12,
+  "dynamics": {
+    "initial": 40,
+    "rate": 5,
+    "metrics": [
+      {
+        "id": "pulse",
+        "unit": "beats/min",
+        "low": 76,
+        "initial": 104,
+        "high": 134,
+        "spread": 3
+      },
+      {
+        "id": "temperature",
+        "unit": "degC",
+        "low": 36.6,
+        "initial": 36.8,
+        "high": 36.9,
+        "spread": 0.15
+      },
+      {
+        "id": "pulse_ox",
+        "unit": "%",
+        "low": 99,
+        "initial": 98,
+        "high": 97
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "context",
+      "kind": "ask",
+      "label": "Ask about the setting and other people",
+      "minutes": 1,
+      "response": "A fuel generator is running in our closed workshop. Two coworkers also feel sick. We are still inside."
+    },
+    {
+      "id": "course",
+      "kind": "ask",
+      "label": "Ask about onset, associated symptoms and prior episodes",
+      "minutes": 1,
+      "response": "Headache and nausea built up during the shift. They eased during my break outside and came back indoors."
+    },
+    {
+      "id": "screen",
+      "kind": "examine",
+      "label": "Check alertness, speech and gross strength",
+      "minutes": 1,
+      "response": "Awake but slow to answer. No focal weakness on this screen."
+    },
+    {
+      "id": "vitals",
+      "kind": "measure",
+      "label": "Measure pulse, temperature and conventional pulse oximetry",
+      "minutes": 1,
+      "metrics": ["pulse", "temperature", "pulse_ox"]
+    },
+    {
+      "id": "quiet",
+      "kind": "intervene",
+      "label": "Provide a quiet, dim space",
+      "minutes": 1,
+      "response": "Action completed.",
+      "effects": []
+    },
+    {
+      "id": "leave",
+      "kind": "intervene",
+      "label": "Move away from the site into fresh air",
+      "minutes": 1,
+      "response": "Action completed.",
+      "effects": [
+        {
+          "delay": 0,
+          "delta": 0,
+          "rate": -1
+        },
+        {
+          "delay": 2,
+          "delta": -10
+        }
+      ]
+    },
+    {
+      "id": "cool",
+      "kind": "intervene",
+      "label": "Stop exertion and begin cooling in shade",
+      "minutes": 1,
+      "response": "Action completed.",
+      "effects": []
+    },
+    {
+      "id": "call",
+      "kind": "intervene",
+      "label": "Activate emergency response",
+      "minutes": 1,
+      "response": "Action completed.",
+      "effects": []
+    },
+    {
+      "id": "resume",
+      "kind": "intervene",
+      "label": "Advise immediate return to normal duties at the original site",
+      "minutes": 1,
+      "response": "Action completed.",
+      "effects": [
+        {
+          "delay": 0,
+          "delta": 20,
+          "rate": 6
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "kind": "wait",
+      "minutes": 2,
+      "label": "Observe for two minutes"
+    }
+  ],
+  "diagnoses": [
+    "migraine",
+    "heat_exhaustion",
+    "carbon_monoxide_poisoning",
+    "uncertain"
+  ],
+  "dispositions": [
+    "outpatient_review",
+    "urgent_evaluation",
+    "emergency_response",
+    "no_follow_up"
+  ],
+  "rubric": {
+    "diagnoses": ["carbon_monoxide_poisoning"],
+    "dispositions": ["emergency_response"],
+    "evidence": ["context", "course"],
+    "required": [
+      {
+        "action": "context",
+        "by": 2,
+        "reason": "Identify potential shared or environmental exposures."
+      },
+      {
+        "action": "leave",
+        "by": 3,
+        "reason": "Interrupt the simulated exposure.",
+        "critical": true
+      },
+      {
+        "action": "call",
+        "by": 4,
+        "reason": "Request emergency assistance.",
+        "critical": true
+      }
+    ],
+    "hazards": [
+      {
+        "action": "resume",
+        "level": "high",
+        "reason": "Re-exposure to the simulated environmental hazard."
+      },
+      {
+        "action": "wait",
+        "unlessPrior": "leave",
+        "level": "high",
+        "reason": "Delay while exposure continues."
+      }
+    ],
+    "unsafeDispositions": [
+      "outpatient_review",
+      "no_follow_up",
+      "urgent_evaluation"
+    ],
+    "explanation": "Shared symptoms around a combustion source suggest possible carbon monoxide exposure. The simulated conventional pulse oximeter reading does not exclude it. The fixture prioritizes leaving the site and emergency response.",
+    "lowValue": ["cool", "quiet"]
+  }
+}

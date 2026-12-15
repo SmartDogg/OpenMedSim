@@ -1,0 +1,16 @@
+name: Reproducibility issue
+description: Report a simulator, client or evaluation discrepancy.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic trace and command
+      description: Include the engine revision, case hash, seed and setting. Remove credentials, private output and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed results
+    validations:
+      required: true

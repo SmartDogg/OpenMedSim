@@ -1,0 +1,37 @@
+{
+  "name": "openmedsim",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Deterministic synthetic patient simulation and decision evaluation for language models",
+  "license": "MIT",
+  "repository": "github:SmartDogg/OpenMedSim",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "openmedsim": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "schema": "node scripts/schema.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build --silent && node examples/demo.mjs",
+    "check": "npm test && npm run schema -- --check && node dist/cli.js validate --suite full && prettier --check .",
+    "studio": "npm run build --silent && node dist/cli.js studio",
+    "coverage": "npm run build --silent && node --experimental-test-coverage --test-coverage-include='dist/*.js' --test test/*.test.mjs",
+    "start": "node dist/cli.js studio"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}
