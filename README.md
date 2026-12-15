@@ -10,6 +10,12 @@ Try that experiment with **sim-11 and sim-12**. The [paired notebook](examples/m
 
 [Studio](#run-locally) · [Compare models](docs/benchmarks.md) · [Codex and Claude Code](docs/mcp.md) · [Author cases](docs/scenarios.md) · [Settings and sources](docs/clinical-context.md) · [Contribute](CONTRIBUTING.md)
 
+## From the game to the laboratory
+
+[03game.ru](https://03game.ru/) is a game about working as an ambulance paramedic. It was built on the patient simulation core that became OpenMedSim. In the game, a player decides what to ask, what to examine and when to act. Here, a researcher can give an AI agent the same kinds of decisions and replay the encounter one step at a time.
+
+OpenMedSim is an independent MIT-licensed project with its own synthetic cases. The game's content, assets and commercial systems remain separate.
+
 ## Run locally
 
 **Prebuilt download** · Get [OpenMedSim 0.2.0](https://github.com/SmartDogg/OpenMedSim/releases/download/v0.2.0/OpenMedSim-0.2.0.zip), extract it and run `node dist/cli.js studio` in the extracted directory with Node.js 22.18+ installed. The archive includes the compiled engine and runtime dependencies. Check the SHA-256 digest on the [release page](https://github.com/SmartDogg/OpenMedSim/releases/tag/v0.2.0).
